@@ -275,6 +275,25 @@ A node may contain child nodes of the same shape. The system must therefore be r
 - Consolidation
 - Archive review
 
+#### S10.4 — Visual Intelligence, Diagrams & Living Documentation
+- Sky365 Visual Intelligence & Diagram Engine
+  - Draw.io MCP Integration
+  - Mermaid Provider
+  - JSON-to-Diagram Conversion
+  - Workflow Visualizer
+  - Concept Graph Visualizer
+  - Architecture Generator
+  - Sequence Diagram Generator
+  - ER Diagram Generator
+  - API Diagram Generator
+  - Agent Execution Visualizer
+  - Meeting-to-Diagram
+  - Living Documentation
+  - Diagram Export to Draw.io SVG PNG PDF
+  - Code-to-Diagram
+  - Diagram-to-Code Research
+  - Reverse-engineering Visualizer
+- `lgazo/drawio-mcp-server` (reference project; WATCH)
 ## Governance rules
 
 1. Every item must have exactly one canonical parent path.
