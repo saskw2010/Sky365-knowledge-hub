@@ -294,6 +294,7 @@ A node may contain child nodes of the same shape. The system must therefore be r
   - Diagram-to-Code Research
   - Reverse-engineering Visualizer
 - `lgazo/drawio-mcp-server` (reference project; WATCH)
+
 ## Governance rules
 
 1. Every item must have exactly one canonical parent path.
