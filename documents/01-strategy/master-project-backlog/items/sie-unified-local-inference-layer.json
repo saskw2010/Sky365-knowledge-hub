@@ -1,0 +1,26 @@
+{
+  "id": "AI-LOCAL-SIE-001",
+  "name": "SIE Unified Local Inference Layer",
+  "type": "PLATFORM_CAPABILITY",
+  "domain": "D02_AI_RUNTIME",
+  "sector": "S05_LOCAL_INFERENCE",
+  "status": "RESEARCH",
+  "priority": "HIGH",
+  "candidateTechnology": "Superlinked Inference Engine (SIE)",
+  "architectureName": "Capability-Oriented Local Inference Fabric",
+  "problem": "Agents and routers are tightly coupled to per-model endpoints, runtimes and resource allocation, while multiple resident model servers fragment limited local VRAM.",
+  "targetArchitecture": "Agent/Workflow -> Capability Router -> Unified Local Inference Layer -> Model Registry/Lifecycle Manager -> Model Pool -> CPU/RAM/GPU/NVMe",
+  "principle": "Agents know what capability they need; the inference layer decides how and where it runs.",
+  "capabilities": ["embedding", "reranking", "ocr", "structured-extraction", "generation"],
+  "expectedBenefits": ["unified inference API", "dynamic model loading", "LRU eviction", "VRAM sharing", "lower idle resource usage", "model/runtime replaceability", "local/private inference"],
+  "constraints": ["does not increase physical VRAM", "oversized models still require quantization/offload/smaller alternatives", "cold-start and model-switch latency must be benchmarked"],
+  "poc": {
+    "workloads": ["embedding", "reranking", "OCR or structured extraction", "small LLM generation"],
+    "metrics": ["VRAM", "RAM", "disk footprint", "cold-start latency", "warm latency", "model-switch latency", "throughput", "GPU utilization", "stability"]
+  },
+  "related": ["Local and Free Model Routing", "Limited-VRAM Inference", "Model Swapping", "MK7/MoE", "OCR/RAG", "Specialized Small Models", "Model Gateway and Developer Runtime"],
+  "decisionGate": "Promote to Core Local Infrastructure Candidate if POC shows acceptable switching latency and meaningful resource savings.",
+  "researchDocument": "documents/08-research/sie-local-inference-layer.md",
+  "visuals": ["documents/visual-docs/sie-before.svg", "documents/visual-docs/sie-after.svg"],
+  "addedAt": "2026-08-12"
+}
