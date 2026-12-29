@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robotics &amp; Physical AI | Sky365</title>
+<style>body{background:#061321;color:#dae8fa;font:17px/1.85 system-ui;margin:auto;max-width:980px;padding:4vw}a,small,output{color:#56ead1}h1{font-size:clamp(34px,6vw,64px);line-height:1.15;margin:24px 0}h2{margin:0;color:white}nav,.grid{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}section,article{padding:24px;border:1px solid #294961;border-radius:18px;background:linear-gradient(125deg,#102a40,#0a192b);margin:12px 0}article{flex:1 1 250px}select,input{font:inherit;padding:5px;border-radius:8px;max-width:100%;margin:6px}input{width:90px}output,pre{display:block;background:#041120;padding:16px;border-radius:12px;margin-top:16px;overflow:auto}b{color:#ffd083}pre{font-size:14px}</style>
+<nav><a href="../../">← Sky365 Knowledge Hub</a><small>WYTSKY · RESEARCH / 01</small></nav>
+<h1 dir="ltr">Robotics &amp; Physical AI</h1>
+<p>هل تستحق محطة فرز ثابتة الاستثمار قبل بناء روبوت يمشي؟ نبدأ بصنفين وصندوقين وحالات تحتاج مراجعة بشرية. نقارن النتائج بالفرز اليدوي على نفس المنتجات.</p>
+<div class="grid"><article><small>01 / BERKELEY HUMANOID LITE</small><h2>منصة البحث</h2><p>يضم المستودع بيئة Isaac Lab وأوصاف URDF وMJCF وUSD. ابدأ بفحص حدود حركة الذراع في المحاكاة ثم اختبر الوصول إلى الصندوقين. راجع ملفات CAD والطباعة من صفحة الإصدارات.</p><b>٣٬٢٣٦ دولارًا في الصين · ٤٬٣١٢ في أمريكا</b><p>تقدير مكونات الروبوت الكامل في الورقة، ولا يحدد تكلفة محطة فرز في مصر. اطلب تسعيرًا مستقلًا للذراع والقابض والكاميرا وتجهيزات الحماية والشحن والتجميع.</p><a href="https://lite.berkeley-humanoid.org/static/paper/demonstrating-berkeley-humanoid-lite.pdf#page=5">جدول المكونات</a> · <a href="https://lite.berkeley-humanoid.org/">المشروع والإصدارات</a></article>
+<article><small>02 / SKY365 WMS × MK7</small><h2>تصميم التكامل المقترح</h2><p>يرسل WMS معرّف المهمة والصنف المتوقع. تقرأ الكاميرا الرمز ويطابقه البرنامج مع الطلب، ثم يختار وجهة من قائمة معتمدة. يشرح MK7 حالات الاختلاف للمشغّل.</p><p>يتولى متحكم مستقل الحركة وحدود الأمان. يظل تحديث المخزون معلقًا حتى تأكيد الالتقاط والإيداع ومنع تكرار رقم المهمة.</p><a href="../../sessions/2026-12-29-nomad/">NOMAD ومساعد المخزون المحلي</a></article></div>
+<section><small>03 / DECISION LAB</small><h2>جرّب قرار الفرز</h2><p>بيانات افتراضية. تختبر التجربة منطق التوجيه فقط، دون كاميرا أو حركة فعلية أو اتصال بالمخزون.</p>
+<label>المطلوب<select id="order"><option>A</option><option>B</option></select></label>
+<label>القراءة<select id="scan"><option>A</option><option>B</option><option>مجهول</option></select></label>
+<label>الثقة %<input type="number" id="score" min="0" max="100" value="97"></label>
+<label>المهمة<select id="status"><option>جديدة</option><option>مكررة</option><option>تعذر التحقق</option></select></label>
+<output></output><p>حد الثقة 95% افتراضي. جرّب قراءة B لطلب A ثم غيّر الطلب إلى B. اختبر بعدها تكرار المهمة.</p></section>
+<section><h2>قرار الاستمرار</h2><p>اختبر 100 حالة موزعة على 60 مطابقة، و10 اختلافات، و10 قراءات ضعيفة، و10 مهام مكررة، و10 حالات انقطاع. سجّل الوجهة المتوقعة والفعلية وزمن القرار وسبب التوقف.</p><p>شرط أولي للانتقال لمحاكاة الحركة هو توجيه 60 من 60 حالة سليمة وحجز كل الاستثناءات. قبل شراء معدات، قارن تكلفة القطعة المقبولة يدويًا وآليًا بما يشمل إعادة العمل والتوقف والصيانة. نجاح التوجيه وحده لا يثبت نجاح الالتقاط.</p></section>
+<section><h2>مستودعات التطوير</h2><p>يوضح مستودع بيركلي أن الكود MIT والأصول الأخرى CC BY-SA 4.0. احتفظ بإشعارات المصدر وراجع شروط كل أصل قبل توزيعه. افصل كود العملاء وبياناتهم عن النسخ العامة.</p>
+<nav><a href="https://github.com/hybridrobotics/berkeley-humanoid-lite">Berkeley GitHub</a><a href="https://github.com/hybridrobotics/berkeley-humanoid-lite/fork">Fork Berkeley</a><a href="https://github.com/Crosstalk-Solutions/project-nomad/fork">Fork NOMAD</a></nav>
+<p>بديل محلي لإنشاء النسختين عبر GitHub CLI بعد التأكد من الحساب النشط. نفّذ كل أمر في مجلد عمل خارج الـHub.</p>
+<pre dir="ltr">gh api user --jq .login
+gh repo fork hybridrobotics/berkeley-humanoid-lite --clone=false
+gh repo fork Crosstalk-Solutions/project-nomad --clone=false</pre></section>
+<script>
+function route(a,b,c,s){
+if(s!==0)return 'توقف — '+(s===1?'مهمة مكررة':'تعذر التحقق من المهمة');
+if(!Number.isFinite(c)||c<95||c>100||!['A','B'].includes(b))return 'مراجعة بشرية — قراءة غير موثوقة';
+if(a!==b)return 'مراجعة بشرية — اختلاف الصنف';
+return 'الوجهة المقترحة · صندوق '+(a==='A'?1:2);
+}
+function refresh(){const q=id=>document.getElementById(id);document.querySelector('output').textContent=route(q('order').value,q('scan').value,q('score').valueAsNumber,q('status').selectedIndex)}
+document.addEventListener('input',refresh);refresh()
+</script></html>
