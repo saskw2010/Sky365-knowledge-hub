@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تطوير اللغات | Sky365</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#153552,transparent 55%),#070f20;color:white;font:17px/1.8 system-ui;margin:auto;max-width:1150px;padding:4vw}a,small{color:#69e5d5}a{text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(36px,6vw,64px);margin:25px 0 0}p{color:#c3d2e6;margin:5px 0 18px}nav,form{display:flex;flex-wrap:wrap;gap:10px}input,select,button,article,details{background:#102039;color:white;border:1px solid #2d4764;padding:10px 16px;border-radius:14px;font:inherit}input{flex:auto;min-width:0}button,summary{cursor:pointer;color:#74efdc}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px;margin:15px 0}article{padding:22px;display:flex;flex-direction:column;overflow-wrap:anywhere}article:hover{border-color:#69e5d5}article a{margin-top:auto}h2{font-size:22px;margin:10px 0;text-align:right}b{color:#ffd38d}details{margin:18px 0}output{display:block;margin-top:16px}
+</style>
+<a href="../index.html">→ Sky365 Knowledge Hub</a>
+<h1>تطوير اللغات</h1><p>ابدأ بنموذج رسمي، ثم اختر تدريبًا للمهارة التي تحتاج إلى تحسينها. درجات المحاكاة تقديرية.</p>
+<nav><input id="q" type="search" placeholder="ابحث باسم المنصة أو المهارة" aria-label="بحث"><select id="exam" aria-label="الاختبار"><option value="">كل الاختبارات</option><option>CELPIP</option><option>IELTS</option><option>PTE Core</option></select></nav>
+<details><summary>＋ أضف مصدرًا</summary><p>تُحفظ إضافاتك في هذا المتصفح فقط. لتحديث القائمة للجميع، <a href="https://github.com/saskw2010/Sky365-knowledge-hub/edit/main/languages/index.html">عدّل قائمة المصادر في GitHub</a>.</p>
+<form id="add"><input required placeholder="اسم الموقع" aria-label="اسم الموقع" id="titleInput"><input required placeholder="الاختبار أو اللغة" aria-label="التصنيف" id="tag"><input required type="url" pattern="https://.+" dir="ltr" placeholder="https://…" aria-label="الرابط" id="link"><button>حفظ</button></form></details>
+<output id="count"></output><main id="cards"></main>
+<script>
+const sources = [
+ [
+  "CELPIP",
+  "CELPIP General",
+  "رسمي · مجاني",
+  "ابدأ بنموذج كامل. تحصل على تقدير فوري للاستماع والقراءة، ونماذج تقارن بها الكتابة والمحادثة.",
+  "www.celpip.ca/free-practice-tests/?redir=0"
+ ],
+ [
+  "CELPIP",
+  "HZad Education",
+  "تدريب مستقل · مجاني",
+  "خمسة نماذج للمهارات الأربع. استخدمها لتنويع الأسئلة والتدرّب على الوقت.",
+  "hzadeducation.com/product/5-celpip-mock-tests-feedback/"
+ ],
+ [
+  "CELPIP",
+  "PrepAmigo",
+  "تقييم آلي · بداية مجانية",
+  "جرّب محاكاة مؤقتة واحصل على تقدير لكل مهارة. راجع ملاحظات الكتابة والمحادثة.",
+  "www.prepamigo.com/celpip/free"
+ ],
+ [
+  "IELTS",
+  "British Council",
+  "رسمي · مجاني",
+  "اختر General Training لتجربة واجهة الكمبيوتر ومراجعة درجات الاستماع والقراءة.",
+  "takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test"
+ ],
+ [
+  "IELTS",
+  "KeenIELTS",
+  "تقييم آلي · بداية مجانية",
+  "حلّ نماذج المهارات الأربع وقارن إجاباتك بنماذج الكتابة والمحادثة.",
+  "keenielts.com/"
+ ],
+ [
+  "IELTS",
+  "Cambridge English",
+  "مواد تحضير",
+  "اختر مواد General Training وراجع نماذج الأسئلة قبل شراء الكتب.",
+  "www.cambridgeenglish.org/exams-and-tests/ielts/preparation/"
+ ],
+ [
+  "IELTS",
+  "Magoosh",
+  "تدريب مستقل",
+  "سجّل الدخول لمتابعة دروس الآيلتس والتمارين المتاحة في حسابك.",
+  "ielts.magoosh.com/login"
+ ],
+ [
+  "PTE Core",
+  "Pearson Smart Prep",
+  "رسمي · مجاني ومدفوع",
+  "تدرّب مجانًا دون درجة أو اختر Scored Practice Test المدفوع للحصول على تقرير.",
+  "www.pearsonpte.com/pte-core/preparation/"
+ ],
+ [
+  "PTE Core",
+  "Pearson Help Center",
+  "رسمي · دليل تقني",
+  "راجع توافق الجهاز واختبر سماعة الرأس والميكروفون قبل المحاكاة.",
+  "www.pearsonpte.com/help-center/preparation/scored-practice-tests/"
+ ]
+];
+const el=id=>document.getElementById(id), search=el('q'), exam=el('exam'), key='sky365.languages.v1';
+let mine=[];
+try{mine=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function render(){
+ const root=el('cards');root.replaceChildren();
+ for(const row of [...mine,...sources]){
+ const [group,name,type,note,url]=row;
+ if(exam.value && group!==exam.value || !row.join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+ const box=document.createElement('article');
+ function item(t,s){const n=document.createElement(t);n.textContent=s;box.append(n);return n}
+ item('b',group).dir='auto';item('h2',name).dir='auto';item('small',type);item('p',note);
+ const a=item('a','فتح المصدر ↗');a.href='https://'+url;a.target='_blank';a.rel='noopener noreferrer';
+ if(mine.includes(row))item('button','إزالة من جهازي').onclick=()=>save(mine.filter(x=>x!==row));
+ root.append(box)
+ }
+ el('count').textContent=root.childElementCount?'عدد المصادر المتاحة · '+root.childElementCount:'لا توجد نتائج. جرّب بحثًا آخر.'
+}
+function save(list){
+ try{localStorage.setItem(key,JSON.stringify(list))}catch{alert('تعذّر الحفظ في المتصفح');return}
+ mine=list;render()
+}
+el('add').onsubmit=e=>{
+ e.preventDefault();const u=new URL(el('link').value);
+ if(u.protocol!=='https:'||u.username||u.password)return alert('استخدم رابط HTTPS عامًا');
+ exam.value=search.value='';save([[el('tag').value,el('titleInput').value,'محفوظ على جهازك',u.hostname,u.href.slice(8)],...mine]);e.target.reset()
+};
+search.oninput=exam.onchange=render;render()
+</script></html>
