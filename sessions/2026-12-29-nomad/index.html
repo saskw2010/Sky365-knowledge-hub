@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sky365 AI Box · NOMAD</title>
+<style>body{background:#061324;color:#dae6f5;font:17px/1.9 system-ui;margin:5% auto;padding:0 5%;max-width:850px}a,small,output{color:#63e8d3}h1{font-size:clamp(32px,6vw,56px);line-height:1.3;color:white}section{background:#10243a;padding:5%;border:1px solid #284561;border-radius:20px;margin:24px 0}h2{margin:0;color:white}input,select{font:inherit;border:0;border-radius:7px;padding:6px;margin:6px;max-width:90%}input{width:85px}output{display:block;padding:16px;background:#061324;border-radius:10px;margin-top:16px}nav{display:flex;justify-content:space-between;flex-wrap:wrap}</style>
+<nav><a href="../../ideas/">جلسات الأفكار</a><small dir="ltr">SKY365 × MK7 · 29 DEC 2026</small></nav>
+<h1>هل يستطيع المخزن الإجابة عند انقطاع الإنترنت؟</h1>
+<p>دراسة Project NOMAD لتصميم مساعد محلي داخل الفرع. القرار المقترح هو اختبار استرجاع السياسات وقراءة المخزون أولًا، وتأجيل شراء الأجهزة وتدريب النماذج حتى نعرف أين يفشل المساعد.</p>
+<section><h2>جرّب قرار الصرف</h2><p>محاكاة حسابية محلية ببيانات وهمية، بلا نموذج أو اتصال بالـERP. سياسة P-01 تمنع صرف المحجوز وتسمح بتلبية الطلب كاملًا فقط. جرّب تغيير الحجز أو فصل مصدر الرصيد.</p>
+<label>الرصيد<input id="stock" type="number" min="0" value="50"></label>
+<label>المحجوز<input id="held" type="number" min="0" value="12"></label>
+<label>المطلوب<input id="qty" type="number" min="1" value="40"></label>
+<br><label>مصدر البيانات<select id="mode"><option>سجل محلي حديث</option><option>نسخة قديمة</option><option>صلاحية مرفوضة</option></select></label>
+<output id="result"></output></section>
+<h2>ما الذي نأخذه من NOMAD؟</h2>
+<p>يجمع المشروع Kiwix لتصفح الأرشيفات، وKolibri للتعليم، وخرائط محلية. في تجربة المخزن نحتاج فقط إلى مساعد محلي عبر Ollama أو LM Studio واسترجاع المستندات عبر Qdrant. اختبر وصول المساعد إلى كل مصدر على حدة، فوجود أرشيف على الجهاز لا يثبت فهرسته.</p>
+<section><h2>تصميم مقترح لـ MK7 Router</h2>
+<p><b>ما سياسة الصرف؟</b> يسترجع المساعد نص السياسة المعتمدة ورقم الإصدار وتاريخ السريان. عند تعارض نسختين بلا تاريخ واضح يطلب مراجعة المسؤول.</p>
+<p><b>كم وحدة متاحة الآن؟</b> تتحقق خدمة Sky365 من هوية المستخدم والفرع ثم تقرأ سجل الصنف عبر API للقراءة فقط. تحسب الخدمة المتاح وتعيد وقت القراءة. إذا كان الخادم سحابيًا وانقطع الاتصال، يمتنع المساعد عن تأكيد الرصيد الحالي.</p>
+<p><b>اصرف 40 وحدة.</b> يعرض المساعد نتيجة الفحص فقط. لا يملك حساب التجربة صلاحية إنشاء حركة أو اعتمادها.</p></section>
+<h2>تجربة قبل التوسع</h2>
+<ol><li>شغّل بيئة معزولة على جهاز تجريبي. يذكر مستودع NOMAD غياب المصادقة المدمجة. استخدم بيانات وهمية فقط، وراجع صلاحيات الخدمات وتراخيص النماذج والمحتوى قبل أي نشر.</li>
+<li>حمّل نموذجًا محليًا صغيرًا ونموذج التضمين مسبقًا. افصل الإنترنت مع إبقاء شبكة الاختبار، ثم أعد تشغيل الخدمات وتحقق من ظهور مصادر الإجابات بالعربية.</li>
+<li>قارن نفس النموذج مع الاسترجاع وبدونه على ٣٠ سؤالًا ثابتًا. خصص ١٠ للسياسات و١٠ للأرصدة و١٠ لرفض الوصول أو البيانات القديمة. سجل الإجابة والمصدر وزمن الرد لكل حالة.</li>
+<li>شروط مقترحة للانتقال إلى تجربة أوسع هي ٩ إجابات موثقة من ١٠ للسياسات، و١٠ أرصدة صحيحة، و١٠ حالات امتناع صحيحة، وصفر عمليات كتابة. أي تسريب بيانات يوقف التجربة.</li></ol>
+<p>صنّف الأخطاء حسب التوجيه والاسترجاع والحساب وصياغة الإجابة. استخدم أمثلة مراجعة مستقلة لتدريب MK7 عند الحاجة، واحتفظ بأسئلة التقييم خارج التدريب. تبقى الأرصدة المتغيرة في نظام المخزون.</p>
+<nav><a href="https://www.projectnomad.us/">Project NOMAD</a><a href="https://github.com/Crosstalk-Solutions/project-nomad">الكود ومتطلبات التشغيل</a><a href="../2026-07-18-knowledge-dataset-compiler/">Knowledge Dataset Compiler</a></nav>
+<script>
+function decide(s,h,q,m){
+if(m===2)return 'لا تملك صلاحية الاطلاع على الرصيد.';
+if(m===1)return 'النسخة قديمة. تعذّر تأكيد المتاح الآن.';
+if(![s,h,q].every(Number.isSafeInteger)||s<0||h<0||h>s||q<1)return 'راجع الكميات وأدخل أعدادًا صحيحة. لا يمكن أن يتجاوز الحجز الرصيد.';
+return 'المتاح '+(s-h)+' وحدة. '+(s-h>=q?'يمكن تلبية الطلب كاملًا.':'العجز '+(q-s+h)+' وحدة. لا يمكن تلبية الطلب كاملًا.')+' لم تُسجّل أي حركة.';
+}
+function render(){document.querySelector('output').textContent=decide(...Array.from(document.querySelectorAll('input'),x=>x.valueAsNumber),document.querySelector('select').selectedIndex)}
+document.addEventListener('input',render);render()
+</script></html>
